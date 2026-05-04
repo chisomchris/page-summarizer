@@ -48,6 +48,16 @@
   line-height: 1.5;
 }
 
+.copyButton {
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  color: white;
+  background-color: #030712;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
 .buttonPrimary {
   flex-grow: 1;
   padding: 8px 16px;
@@ -127,4 +137,31 @@
   width: 2rem;
   display: grid;
   place-content: center;
+}
+
+.spinnerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e2e8f0; /* Light track */
+  border-top: 3px solid #2563eb; /* Primary Blue handle */
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

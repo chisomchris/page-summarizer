@@ -16,7 +16,20 @@ export default function IndexPopup() {
   const [pageTitle, setPageTitle] = useState("AI Page Summarizer")
   const [threeBullet, setThreeBullet] = useState<boolean>(false)
   const [hasCache, setHasCache] = useState(false)
-  
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = async () => {
+    if (!summary) return
+
+    try {
+      await navigator.clipboard.writeText(summary)
+      setCopied(true)
+
+      setTimeout(() => setCopied(false), 2000)
+    } catch (err) {
+      console.error("Failed to copy!", err)
+    }
+  }
   const getCacheKey = (url: string, points: string | number) => {
     const pointsKey = points ? points : "auto"
     return `${url}|${pointsKey}`
@@ -127,7 +140,7 @@ export default function IndexPopup() {
       }
     }
     checkCache()
-  }, [threeBullet])
+  }, [])
 
   return (
     <div className={styles["container"]}>
@@ -143,11 +156,29 @@ export default function IndexPopup() {
       </header>
 
       <div className={styles.outputArea}>
-        {loading && <div className={styles.loader}>Analyzing...</div>}
+        {loading && (
+          <div className={styles.spinnerContainer}>
+            <div className={styles.spinner}></div>
+            <p>Summarizing page...</p>
+          </div>
+        )}
         {error && <div style={{ color: "red" }}>{error}</div>}
 
         {summary && (
           <div>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row-reverse",
+                paddingBottom: "1rem"
+              }}>
+              <button
+                className={styles.copyButton}
+                onClick={handleCopy}
+                disabled={loading}>
+                {copied ? "✓ Copied!" : "Copy Summary"}
+              </button>
+            </div>
             <div
               className={styles.summaryBox}
               dangerouslySetInnerHTML={{ __html: snarkdown(summary) }}
